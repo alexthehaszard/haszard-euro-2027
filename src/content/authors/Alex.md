@@ -1,6 +1,6 @@
 ---
 picture: "./alex.png"
-name: "Alex the Haszard
+name: Alex the Haszard
 ---
 
 # about me
