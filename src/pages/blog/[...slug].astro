@@ -1,6 +1,7 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import { type CollectionEntry, getCollection, getEntry, render } from 'astro:content';
+import BlogPostContent from '../../components/BlogPostContent.astro';
+import Page from '../../layouts/Page.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -13,8 +14,20 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+const author = await getEntry(post.data.author);
+const authorName = author?.data.name ?? post.data.author.id;
 ---
 
-<BlogPost {...post.data}>
-	<Content />
-</BlogPost>
+<Page
+	title={post.data.title}
+	description={post.data.description}
+	image={post.data.heroImage}
+	type="article"
+	publishedTime={post.data.pubDate}
+	modifiedTime={post.data.updatedDate}
+	author={authorName}
+>
+	<BlogPostContent {...post.data}>
+		<Content />
+	</BlogPostContent>
+</Page>
