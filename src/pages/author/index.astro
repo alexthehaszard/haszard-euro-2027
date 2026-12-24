@@ -9,7 +9,7 @@ const authors = await getCollection('authors');
 
 <Page title={`Authors — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<section>
-		<ul>
+		<ul class="author-grid">
 			{
 				authors.map((author) => (
 					<li>
