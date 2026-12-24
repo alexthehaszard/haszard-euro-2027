@@ -1,0 +1,148 @@
+// Nordic palette: snow, ink, muted stone, fjord, birch
+$snow: #f4f1ea;
+$ink: #1b2220;
+$stone: #5c6b68;
+$fjord: #2f5d62;
+$birch: #d9d3c7;
+
+:root {
+	--bg: #{$snow};
+	--ink: #{$ink};
+	--muted: #{$stone};
+	--accent: #{$fjord};
+	--border: #{$birch};
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	line-height: 1.6;
+	color: var(--ink);
+	background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+a {
+	color: var(--accent);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+main {
+	max-width: 46rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+
+header,
+footer {
+	padding: 1rem;
+	text-align: center;
+	border-color: var(--border);
+}
+header {
+	border-bottom: 1px solid var(--border);
+}
+footer {
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+header > span {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	gap: 1rem;
+}
+nav h2 {
+	margin: 0;
+	font-size: 1.25rem;
+}
+nav a {
+	color: inherit;
+	text-decoration: none;
+}
+nav a:hover,
+nav a.active {
+	color: var(--accent);
+}
+nav a.active {
+	text-decoration: underline;
+}
+
+.social-links {
+	display: flex;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+// Listings (blog + author indexes)
+main ul {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 1.5rem;
+}
+main ul li a {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+main ul li a:hover {
+	color: var(--accent);
+}
+main ul li img {
+	display: block;
+	margin-bottom: 0.5rem;
+}
+main ul li .date {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+// Content types
+.hero-image img,
+.profile-picture img {
+	display: block;
+	margin: 0 auto 1rem;
+}
+.profile-picture img {
+	border-radius: 50%;
+}
+.title {
+	text-align: center;
+}
+.date {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+	main {
+		padding: 1rem;
+	}
+}
