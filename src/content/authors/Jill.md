@@ -1,5 +1,5 @@
 ---
-picture: "./alex.png"
+picture: "./jill.jpg"
 ---
 
 # about me
