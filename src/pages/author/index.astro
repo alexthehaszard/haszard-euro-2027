@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const authors = await getCollection('authors');
+---
+
+<Page title={`Authors — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<section>
+		<ul class="author-grid">
+			{
+				authors.map((author) => (
+					<li>
+						<a href={`/author/${author.id}/`}>
+							{author.data.picture && (
+								<Image width={256} height={256} src={author.data.picture} alt="" />
+							)}
+							<h4 class="title">{author.data.name || author.id}</h4>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Page>
