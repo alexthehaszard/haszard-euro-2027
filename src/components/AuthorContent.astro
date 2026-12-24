@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 
 type Props = CollectionEntry<'authors'>['data'];
 
-const { picture } = Astro.props;
+const { picture, name } = Astro.props;
 ---
 
 <style>
@@ -32,6 +32,7 @@ const { picture } = Astro.props;
 </style>
 
 <article>
+	<h1>{name}</h1>
 	<div class="profile-picture">
 		{picture && <Image width={256} height={256} src={picture} alt="" />}
 	</div>
