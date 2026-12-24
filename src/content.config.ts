@@ -4,7 +4,10 @@ import { z } from "astro/zod";
 
 const authors = defineCollection({
   loader: glob({ base: "./src/content/authors", pattern: "**/*.{md,mdx}" }),
-  schema: ({ image }) => z.object({ picture: image() }),
+  schema: ({ image }) => z.object({ 
+    name: z.string().optional(),
+    picture: image() 
+  }),
 });
 
 const blog = defineCollection({
