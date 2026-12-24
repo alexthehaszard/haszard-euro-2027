@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	photos: {
+		src: ImageMetadata;
+		alt?: string;
+		caption?: string;
+	}[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="photo-tiles">
+	{
+		photos.map((photo) => (
+			<figure>
+				<Image
+					src={photo.src}
+					alt={photo.alt ?? photo.caption ?? ''}
+					widths={[320, 640, 960, 1280]}
+					sizes="(max-width: 720px) 100vw, 33vw"
+				/>
+				{photo.caption && <figcaption>{photo.caption}</figcaption>}
+			</figure>
+		))
+	}
+</div>
