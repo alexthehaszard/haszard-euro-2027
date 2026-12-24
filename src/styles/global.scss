@@ -116,13 +116,51 @@ main ul.author-grid li a {
 }
 
 // Content types
-.hero-image img,
+.post-hero {
+	margin: 0 0 1rem;
+	overflow: hidden;
+	border-radius: 4px;
+}
+.post-hero img,
+.post-hero__gradient {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.post-hero.square {
+	aspect-ratio: 1;
+}
+.post-hero.square img,
+.post-hero.square .post-hero__gradient {
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+.post-hero__gradient {
+	aspect-ratio: 2 / 1;
+}
+.post-hero.square .post-hero__gradient {
+	aspect-ratio: 1;
+}
 .profile-picture img {
 	display: block;
 	margin: 0 0 1rem;
-}
-.profile-picture img {
 	border-radius: 50%;
+}
+
+.post-grid {
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+}
+@media (max-width: 900px) {
+	.post-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 600px) {
+	.post-grid {
+		grid-template-columns: 1fr;
+	}
 }
 .date {
 	color: var(--muted);

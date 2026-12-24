@@ -211,11 +211,12 @@ let author = options.author;
 if (!author) {
 	const authorFiles = (await readdir(AUTHORS_DIR, { withFileTypes: true }).catch(() => []))
 		.filter((entry) => entry.isFile() && /\.mdx?$/.test(entry.name))
-		.map((entry) => entry.name.replace(/\.mdx?$/, ''))
+		.map((entry) => slugify(entry.name.replace(/\.mdx?$/, '')))
 		.sort();
 	author = authorFiles[0];
 }
 if (!author) throw new Error('No author found; pass --author <id>');
+author = slugify(author);
 
 const description = options.description ?? `Photos from ${title}`;
 const frontmatter = [
@@ -223,6 +224,7 @@ const frontmatter = [
 	`title: ${JSON.stringify(title)}`,
 	`description: ${JSON.stringify(description)}`,
 	`pubDate: ${isoDate(date)}`,
+	`heroImage: "./img/${written[0].out}"`,
 	...(options.location ? [`location: ${JSON.stringify(options.location)}`] : []),
 	`author: ${author}`,
 	'---',

@@ -27,7 +27,7 @@ const authorName = author?.data.name ?? post.data.author.id;
 	modifiedTime={post.data.updatedDate}
 	author={authorName}
 >
-	<BlogPostContent {...post.data}>
+	<BlogPostContent {...post.data} id={post.id}>
 		<Content />
 	</BlogPostContent>
 </Page>
