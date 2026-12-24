@@ -9,6 +9,7 @@
  *   --title <title>      Post title (default: the date, e.g. "4 July 2026")
  *   --description <text> Post description (default: "Photos from <title>")
  *   --author <id>        Author id from src/content/authors (default: first author)
+ *   --location <place>   Optional post location
  *   --date <date>        Post date, e.g. 2026-07-04 (default: earliest photo EXIF date, else today)
  *   --tiles              Generate an .mdx post using the PhotoTiles component
  *
@@ -43,6 +44,7 @@ for (let i = 0; i < argv.length; i += 1) {
 	else if (arg === '--description') options.description = next();
 	else if (arg === '--author') options.author = next();
 	else if (arg === '--date') options.date = next();
+	else if (arg === '--location') options.location = next();
 	else if (arg === '--help' || arg === '-h') {
 		const text = await import('node:fs/promises').then((fs) =>
 			fs.readFile(new URL(import.meta.url), 'utf8'),
@@ -221,6 +223,7 @@ const frontmatter = [
 	`title: ${JSON.stringify(title)}`,
 	`description: ${JSON.stringify(description)}`,
 	`pubDate: ${isoDate(date)}`,
+	...(options.location ? [`location: ${JSON.stringify(options.location)}`] : []),
 	`author: ${author}`,
 	'---',
 	'',

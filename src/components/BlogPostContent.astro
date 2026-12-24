@@ -5,27 +5,19 @@ import FormattedDate from './FormattedDate.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, pubDate, location, heroImage } = Astro.props;
 ---
 <article>
 	<div class="hero-image">
 		{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
 	</div>
 	<div class="prose">
-		<div class="title">
-			<div class="date">
-				<FormattedDate date={pubDate} />
-				{
-					updatedDate && (
-						<div class="last-updated-on">
-							Last updated on <FormattedDate date={updatedDate} />
-						</div>
-					)
-				}
-			</div>
+		<header class="post-header">
 			<h1>{title}</h1>
-			<hr />
-		</div>
+			<p class="post-meta">
+				{location && `${location}, `}<FormattedDate date={pubDate} year={false} />
+			</p>
+		</header>
 		<slot />
 	</div>
 </article>
