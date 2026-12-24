@@ -75,7 +75,7 @@ const authors = (await getCollection('authors'));
 								{author.data.picture && (
 									<Image width={256} height={256} src={author.data.picture} alt="" />
 								)}
-								<h4 class="title">{author.id}</h4>
+								<h4 class="title">{author.data.name || author.id}</h4>
 							</a>
 						</li>
 					))}
