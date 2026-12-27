@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+type Props = CollectionEntry<'authors'>['data'];
+
+const { picture, name } = Astro.props;
+---
+<article>
+	<h1>{name}</h1>
+	<div class="profile-picture">
+		{picture && <Image width={256} height={256} src={picture} alt="" />}
+	</div>
+	<div class="prose">
+		<slot />
+	</div>
+</article>

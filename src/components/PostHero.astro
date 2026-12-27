@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { gradientFromSeed } from '../lib/gradient';
+
+interface Props {
+	/** Seed for the fallback gradient (stable per post) */
+	id: string;
+	image?: ImageMetadata;
+	alt?: string;
+	widths?: number[];
+	sizes?: string;
+	/** Square crop for index cards */
+	square?: boolean;
+}
+
+const {
+	id,
+	image,
+	alt = '',
+	widths = [360, 540, 720],
+	sizes = '(max-width: 720px) 100vw, 33vw',
+	square = false,
+} = Astro.props;
+---
+
+<div class:list={['post-hero', { square }]}>
+	{
+		image ? (
+			<Image src={image} alt={alt} widths={widths} sizes={sizes} />
+		) : (
+			<div
+				class="post-hero__gradient"
+				style={`background: ${gradientFromSeed(id)}`}
+				role="img"
+				aria-label={alt}
+			/>
+		)
+	}
+</div>
